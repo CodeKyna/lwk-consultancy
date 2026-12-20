@@ -15,7 +15,7 @@ export const site = {
 
   engineer: {
     name: "L.W Kularathne",
-    qualification: "BSc in Civil Engineering (University of Peradeniya)",
+    qualification: "BSc in Civil Engineering, University of Peradeniya",
     experience: "Approximately 40 Years",
     field: "Civil Engineering Consultancy",
     location: "Sri Lanka",
