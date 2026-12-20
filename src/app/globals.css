@@ -168,7 +168,7 @@ h4 {
     text-wrap: balance;
   }
   @media (min-width: 640px) {
-    main p:not(header p, .lead, [class*="text-center"], [class*="text-right"], [class*="mx-auto"], .card p, form p, button p) {
+    main p:not(header p, [aria-labelledby="hero-title"] p, .lead, [class*="text-center"], [class*="text-right"], [class*="mx-auto"], .card p, form p, button p) {
       text-align: justify;
       text-justify: inter-word;
       hyphens: auto;
@@ -253,5 +253,55 @@ h4 {
   }
   .bp-cycle {
     animation: none !important;
+  }
+}
+
+/* Loading splash (src/components/SplashScreen.tsx): shows ~1.8s on page load, then fades out and stops blocking clicks. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-navy);
+  animation: splash-out 0.6s ease-in 1.8s forwards;
+}
+.splash-logo {
+  animation: splash-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash-bar {
+  animation: splash-fill 1.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.splash-tag {
+  animation: splash-pop 0.8s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
   }
 }
