@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { heroSlides } from "@/data/images";
 
 /** Time each slide stays on screen (ms). The progress bar animation uses the same value. */
-const INTERVAL = 6000;
+const INTERVAL = 3500;
 const SWIPE_PX = 50;
 
 const prefersReducedMotion = () =>
@@ -69,7 +69,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${total}`}
             aria-hidden={!active}
-            className={`absolute inset-0 -z-20 transition-opacity duration-[1200ms] ease-in-out ${
+            className={`absolute inset-0 -z-20 transition-opacity duration-[700ms] ease-in-out ${
               active ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -83,7 +83,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
               className="object-cover object-center"
               style={{
                 transform: active ? undefined : "scale(1.06)",
-                animation: active ? "hero-zoom 7.5s ease-out forwards" : undefined,
+                animation: active ? "hero-zoom 4.5s ease-out forwards" : undefined,
               }}
             />
           </div>
@@ -99,8 +99,8 @@ export function HeroSlider({ children }: { children: ReactNode }) {
             <p
               key={index}
               aria-live={running ? "off" : "polite"}
-              className="min-h-[3.25rem] font-display text-base font-bold leading-snug text-white sm:w-0 sm:min-w-full sm:text-center sm:text-lg"
-              style={{ animation: "hero-caption-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both" }}
+              className="min-h-13 font-display text-base font-bold leading-snug text-white sm:w-0 sm:min-w-full sm:text-center sm:text-lg"
+              style={{ animation: "hero-caption-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both" }}
             >
               {slide.caption}
             </p>
@@ -117,11 +117,11 @@ export function HeroSlider({ children }: { children: ReactNode }) {
                     className="group flex h-6 w-9 items-center sm:w-12"
                   >
                     <span className="relative block h-1 w-full overflow-hidden rounded-full bg-white/30 transition-colors group-hover:bg-white/50">
-                      {i < index && <span className="absolute inset-0 bg-gold" />}
+                      {i < index && <span className="absolute inset-0 bg-accent" />}
                       {i === index && (
                         <span
                           key={index}
-                          className="absolute inset-0 origin-left bg-gold"
+                          className="absolute inset-0 origin-left bg-accent"
                           onAnimationEnd={(e) => e.target === e.currentTarget && onProgressEnd()}
                           style={{
                             animation: `hero-progress ${INTERVAL}ms linear forwards`,
@@ -162,7 +162,7 @@ function ControlButton({ label, onClick, children }: { label: string; onClick: (
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-navy/50 text-white backdrop-blur transition-colors hover:border-gold hover:bg-gold hover:text-navy"
+      className="grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-navy/50 text-white backdrop-blur transition-colors hover:border-accent hover:bg-accent hover:text-navy"
     >
       {children}
     </button>

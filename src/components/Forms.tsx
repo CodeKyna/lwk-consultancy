@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { CircleCheck, FlaskConical } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { inquiryOptions, site } from "@/data/site";
 
 type Values = Record<string, string>;
@@ -75,9 +75,6 @@ function Success({ title, children, onReset }: { title: string; children: ReactN
       <CircleCheck className="mx-auto h-14 w-14 text-green-700" aria-hidden />
       <h3 className="mt-4 text-2xl font-bold">{title}</h3>
       <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink/80">{children}</p>
-      <p className="mx-auto mt-3 max-w-md text-xs text-ink/60">
-        Demonstration website: no message was actually sent, as no live form service is connected yet.
-      </p>
       <button type="button" onClick={onReset} className="btn-outline mt-6">
         Submit Another
       </button>
@@ -137,21 +134,6 @@ const inquiryInitial = (service: string): Values => ({
   extra: "",
 });
 
-// DEMO: clearly-labelled sample data used only by the "Fill sample inquiry" button
-const sampleInquiry: Values = {
-  name: "Sample Customer (Demo)",
-  email: "sample.customer@example.com",
-  phone: "+94 77 000 0000",
-  location: "Kandy",
-  projectType: "Residential Building",
-  service: "Estimation and BOQs",
-  budget: "To be discussed",
-  method: "WhatsApp",
-  description:
-    "[SAMPLE] I am planning to build a two-storey house and would like a Bill of Quantities and cost estimate prepared from my drawings.",
-  extra: "[SAMPLE] Please contact me on WhatsApp in the evening.",
-};
-
 export function InquiryForm({ defaultService = "" }: { defaultService?: string }) {
   const initialService = inquiryOptions.services.includes(defaultService) ? defaultService : "";
   const f = useForm(inquiryInitial(initialService), (v) => {
@@ -180,22 +162,6 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
 
   return (
     <form onSubmit={f.submit} noValidate className="space-y-5" aria-label="Project inquiry form">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-gold bg-gold/10 px-4 py-3 text-sm">
-        <span className="flex items-center gap-2 text-navy">
-          <FlaskConical className="h-4 w-4" aria-hidden /> Demo: try the form with clearly labelled sample data.
-        </span>
-        <button
-          type="button"
-          onClick={() => {
-            f.setValues(sampleInquiry);
-            f.setErrors({});
-          }}
-          className="font-semibold text-brand underline underline-offset-2 hover:text-navy"
-        >
-          Fill sample inquiry
-        </button>
-      </div>
-
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full Name" required error={f.errors.name}>
           <input type="text" autoComplete="name" placeholder="Your full name" {...f.bind("name")} />
@@ -229,7 +195,7 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
         <textarea rows={3} placeholder="Anything else we should know?" {...f.bind("extra")} />
       </Field>
 
-      <button type="submit" className="btn-primary w-full !py-3.5 text-base sm:w-auto">
+      <button type="submit" className="btn-primary w-full py-3.5! text-base sm:w-auto">
         Submit Inquiry
       </button>
       <p className="text-xs text-ink/60">Fields marked * are required. Your details are used only to respond to your inquiry.</p>

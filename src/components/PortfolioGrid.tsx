@@ -28,7 +28,7 @@ export function PortfolioGrid() {
                   : "border-slate-300 bg-white text-navy hover:border-brand hover:text-brand"
               }`}
             >
-              {c} <span className={on ? "text-gold" : "text-ink/50"}>({count})</span>
+              {c} <span className={on ? "text-accent" : "text-ink/50"}>({count})</span>
             </button>
           );
         })}
@@ -48,7 +48,7 @@ export function PortfolioGrid() {
               className={`grid gap-8 lg:grid-cols-[17rem_1fr] ${i > 0 ? "mt-14 border-t border-slate-200 pt-14" : ""}`}
             >
               <div className="self-start lg:sticky lg:top-28">
-                <span aria-hidden className="block h-0.5 w-12 bg-gold" />
+                <span aria-hidden className="block h-0.5 w-12 bg-accent" />
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-brand">Topic {number}</p>
                 <h2 id={`topic-${number}`} className="mt-2 text-xl font-extrabold leading-snug text-navy">
                   {topic}

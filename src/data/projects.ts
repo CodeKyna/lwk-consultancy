@@ -61,7 +61,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.reinforcedConcrete],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Reinforced concrete structure" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.scaffoldingConcrete],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Circular reinforced concrete structure" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -251,7 +251,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.pipelineValve],
     info: [
-      { label: "Service Area", value: "Water Supply and Drainage" },
+      { label: "Service Area", value: "Water Supply and Wastewater" },
       { label: "Project Type", value: "Pipeline installation" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -284,7 +284,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.undergroundPipeline],
     info: [
-      { label: "Service Area", value: "Water Supply and Drainage" },
+      { label: "Service Area", value: "Water Supply and Wastewater" },
       { label: "Project Type", value: "Underground pipeline installation" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -315,7 +315,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.siteExcavation],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Excavation works" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -348,7 +348,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.siteEquipment],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Multi-storey building" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -381,7 +381,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.spiralStaircase],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Metal fabrication / staircase" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -413,7 +413,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.courtyardPaving],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Paving and landscaping works" },
       { label: "Status", value: "Site photograph" },
     ],
@@ -448,7 +448,7 @@ export const projects: Project[] = [
     ],
     gallery: [images.rooftopTerrace],
     info: [
-      { label: "Service Area", value: "Building Construction" },
+      { label: "Service Area", value: "Building and Industrial Construction" },
       { label: "Project Type", value: "Building improvement works" },
       { label: "Status", value: "Site photograph" },
     ],

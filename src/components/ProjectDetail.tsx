@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowLeft, Check, MapPin } from "lucide-react";
 import { getProject, type Project } from "@/data/projects";
 import { SafeImage } from "./SafeImage";
-import { DemoNotice } from "./ui";
 import { ProjectCard } from "./HomeSections";
 
 export function ProjectDetail({ p }: { p: Project }) {
@@ -14,12 +13,6 @@ export function ProjectDetail({ p }: { p: Project }) {
         <Link href="/portfolio" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-navy">
           <ArrowLeft className="h-4 w-4" aria-hidden /> Back to Portfolio
         </Link>
-        {p.sample !== false && (
-          <DemoNotice className="mb-10">
-            <strong>Demonstration project:</strong> this is a fictional sample entry, not a verified client project. It
-            will be replaced with real project information and photographs.
-          </DemoNotice>
-        )}
 
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr]">
           <div>
@@ -59,7 +52,7 @@ export function ProjectDetail({ p }: { p: Project }) {
             <ul className="mt-3 space-y-2 text-[15px] text-ink/85">
               {p.activities.map((a) => (
                 <li key={a} className="flex gap-2.5">
-                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" /> {a}
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /> {a}
                 </li>
               ))}
             </ul>

@@ -5,19 +5,19 @@
 // =====================================================================
 
 export const site = {
-  name: "LWK Constructions",
-  shortName: "LWK Constructions",
-  tagline: "Engineering & Building Consultancy",
+  name: "LWK Consultancy",
+  shortName: "LWK Consultancy",
+  tagline: "Civil Engineering & Building Consultancy",
   footerTagline: "Four Decades of Experience. A Foundation of Engineering Excellence.",
   year: 2026,
   description:
-    "Professional engineering and building consultancy led by a qualified Civil Engineer with approximately 40 years of construction industry experience.",
+    "Professional civil engineering and building consultancy led by a qualified Civil Engineer (BSc Civil Engineering) with approximately 40 years of construction industry experience.",
 
   engineer: {
     name: "L.W Kularathne",
-    qualification: "BSc (Hons) in Civil Engineering (University of Peradeniya)",
+    qualification: "BSc in Civil Engineering (University of Peradeniya)",
     experience: "Approximately 40 Years",
-    field: "Civil Engineering & Construction Consultancy",
+    field: "Civil Engineering Consultancy",
     location: "Sri Lanka",
   },
 
@@ -27,13 +27,13 @@ export const site = {
     phoneHref: "tel:+94771234567",
     whatsappNumber: "94771234567", // digits only, used for wa.me
     whatsappDisplay: "+94 77 123 4567",
-    email: "info@lwkconstructions.lk",
+    email: "info@lwkconsultancy.lk",
     city: "Kandy, Sri Lanka",
     hours: "Monday – Saturday, 8:00 AM – 5:00 PM",
   },
 
   whatsappMessage:
-    "Hello, I found your website and would like to inquire about your Engineering and Building Consultancy Services. I have a construction project and would like to discuss my requirements.",
+    "Hello, I found your website and would like to inquire about your Civil Engineering and Building Consultancy Services. I have a civil engineering / construction project and would like to discuss my requirements.",
 
   social: [
     { label: "Facebook", href: "#" }, // DEMO placeholder links
@@ -61,9 +61,9 @@ export const navItems = [
 
 export const stats = [
   { value: "40+", label: "Years", text: "Construction Industry Experience", icon: "calendar" },
-  { value: "BSc (Hons)", label: "", text: "Civil Engineering Qualification", icon: "graduation" },
+  { value: "BSc", label: "", text: "Civil Engineering Qualification", icon: "graduation" },
   // DEMO: illustrative, editable count
-  { value: "5+", label: "Service Areas", text: "Engineering and Building Consultancy", icon: "layers" },
+  { value: "5+", label: "Service Areas", text: "Civil Engineering and Building Consultancy", icon: "layers" },
   { value: "Sri Lanka", label: "", text: "Consultancy Service Coverage", icon: "map" },
 ];
 
@@ -76,12 +76,12 @@ export const whyChooseUs = [
   {
     icon: "graduation",
     title: "Qualified Civil Engineering Professional",
-    text: "Led by an engineer holding a BSc (Hons) degree in Civil Engineering.",
+    text: "Led by an engineer holding a BSc degree in Civil Engineering.",
   },
   {
     icon: "layers",
     title: "Comprehensive Consultancy Services",
-    text: "Consultancy, supervision, estimates, BOQs, drawings and infrastructure support in one place.",
+    text: "Civil engineering consultancy, supervision, estimates, BOQs, drawings and infrastructure support in one place.",
   },
   {
     icon: "hardhat",
@@ -196,9 +196,13 @@ export const values = [
 export const inquiryOptions = {
   services: [
     "Engineering Consultancy",
-    "Building Construction",
-    "Water Supply and Drainage",
+    "Building and Industrial Construction",
+    "Water Supply and Wastewater",
     "Estimation and BOQs",
+    "Construction and Project Management",
+    "Roads, Bridges and Civil Infrastructure",
+    "Contract, Commercial and Documentation Support",
+    "Quality, Safety and Environmental Coordination",
     "Design and Plan Drawing",
     "Design & Consultation",
     "General Inquiry",

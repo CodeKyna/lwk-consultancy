@@ -8,18 +8,31 @@ import { Menu, X } from "lucide-react";
 import { images } from "@/data/images";
 import { navItems, site } from "@/data/site";
 
-/** Brand logo image. The logo has a white background, so on dark areas it sits on a white plate (`plate`). */
-export function Logo({ plate = false }: { plate?: boolean }) {
+/** Brand logo (transparent PNG). `light` uses the reversed white version for dark backgrounds. */
+export function Logo({ light = false }: { light?: boolean }) {
+  if (!light) {
+    // Animated logo: navy layer as an image, blue parts as a masked, shimmering overlay (see .logo-blue in globals.css).
+    return (
+      <span role="img" aria-label={site.name} className="relative inline-block h-11 sm:h-14" style={{ aspectRatio: "845 / 291" }}>
+        <Image src={images.logoNavy} alt="" fill priority sizes="200px" aria-hidden />
+        <span
+          aria-hidden
+          className="logo-blue absolute inset-0"
+          style={{ WebkitMaskImage: `url(${images.logoBlue})`, maskImage: `url(${images.logoBlue})` }}
+        />
+      </span>
+    );
+  }
   return (
-    <span className={plate ? "inline-block rounded-lg bg-white px-3 py-2" : "inline-block"}>
+    <span className="inline-block">
       <Image
-        src={images.logo}
+        src={light ? images.logoLight : images.logo}
         alt={site.name}
-        width={405}
-        height={165}
-        priority
-        sizes="160px"
-        className="h-12 w-auto sm:h-16"
+        width={light ? 436 : 845}
+        height={light ? 153 : 291}
+        priority={!light}
+        sizes="200px"
+        className={light ? "h-16 w-auto sm:h-20" : "h-11 w-auto sm:h-14"}
       />
     </span>
   );
@@ -36,7 +49,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="container-x flex h-[72px] items-center justify-between gap-4">
+      <div className="container-x flex h-18 items-center justify-between gap-4">
         <Link href="/" aria-label={`${site.name} – home`} className="shrink-0">
           <Logo />
         </Link>
@@ -47,7 +60,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`relative whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold transition-colors after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-brand hover:after:scale-x-100 ${
+              className={`relative whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold transition-colors after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:text-brand hover:after:scale-x-100 ${
                 isActive(item.href) ? "text-brand after:scale-x-100" : "text-navy"
               }`}
             >
@@ -57,7 +70,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/inquiry" className="btn-primary hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/inquiry" className="btn-primary hidden whitespace-nowrap px-5! py-2.5! sm:inline-flex">
             Get a Consultation
           </Link>
           <button

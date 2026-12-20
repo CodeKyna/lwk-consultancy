@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { site, values } from "@/data/site";
 import { images } from "@/data/images";
-import { DemoNotice } from "./ui";
 
 export function About() {
   const e = site.engineer;
@@ -18,16 +17,21 @@ export function About() {
     <section className="section" aria-labelledby="about-title">
       <div className="container-x grid items-start gap-12 lg:grid-cols-[5fr_7fr]">
         <div className="lg:sticky lg:top-28">
-          <div className="relative overflow-hidden rounded-2xl shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl shadow-xl transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <Image
               src={images.engineerPortrait}
               alt="Portrait of L.W Kularathne, Civil Engineer"
-              width={959}
-              height={1199}
-              className="h-auto w-full"
+              width={1121}
+              height={1403}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
-            <div className="bg-navy px-5 py-4 text-sm text-white">
-              <strong className="block font-display text-base text-gold">{e.name}</strong>
+            <div className="relative bg-navy px-5 py-4 text-sm text-white">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+              />
+              <strong className="block font-display text-base text-accent">{e.name}</strong>
               {e.qualification}
             </div>
           </div>
@@ -42,9 +46,6 @@ export function About() {
                 </div>
               ))}
             </dl>
-            <DemoNotice className="mt-4 !text-xs">
-              No professional registrations or memberships are claimed.
-            </DemoNotice>
           </div>
         </div>
 
@@ -54,10 +55,10 @@ export function About() {
           <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/85">
             <p>
               Built on nearly four decades of construction industry experience, our consultancy is dedicated to
-              providing reliable, practical, and professional engineering and building consultancy services.
+              providing reliable, practical, and professional civil engineering and building consultancy services.
             </p>
             <p>
-              Led by a qualified Civil Engineer holding a Bachelor of Science (Honours) Degree in Civil Engineering, we
+              Led by a qualified Civil Engineer holding a Bachelor of Science (BSc) Degree in Civil Engineering, we
               combine academic knowledge with extensive practical construction experience.
             </p>
             <p>

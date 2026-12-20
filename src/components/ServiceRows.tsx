@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { services, type Service } from "@/data/services";
+import { sectors, services, type Service } from "@/data/services";
+import { SectionHeading } from "./ui";
 import { SafeImage } from "./SafeImage";
 import { Icon } from "./Icon";
 
@@ -12,7 +13,7 @@ export function ServiceRows() {
   return (
     <div className="divide-y divide-slate-200">
       {services.map((s, i) => (
-        <article key={s.slug} id={s.slug} className="section !py-14 sm:!py-20">
+        <article key={s.slug} id={s.slug} className="section py-14! sm:py-20!">
           <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div className={i % 2 ? "lg:order-2" : ""}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
@@ -21,7 +22,7 @@ export function ServiceRows() {
               </div>
             </div>
             <div>
-              <span className="grid h-12 w-12 place-items-center rounded-lg bg-navy text-gold">
+              <span className="grid h-12 w-12 place-items-center rounded-lg bg-navy text-accent">
                 <Icon name={s.icon} className="h-6 w-6" />
               </span>
               <h2 className="mt-4 text-3xl font-extrabold">{s.title}</h2>
@@ -47,6 +48,26 @@ export function ServiceRows() {
         </article>
       ))}
     </div>
+  );
+}
+
+export function SectorsSection() {
+  return (
+    <section className="section bg-mist" aria-labelledby="sectors-title">
+      <div className="container-x">
+        <SectionHeading eyebrow="Sectors of Experience" title="Where Our Experience Applies" center />
+        <ul id="sectors-title" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {sectors.map((x) => (
+            <li key={x.label} className="card flex items-start gap-4 p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-navy text-accent">
+                <Icon name={x.icon} className="h-5 w-5" />
+              </span>
+              <span className="pt-1 text-[15px] font-semibold leading-snug text-navy">{x.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -82,9 +103,9 @@ export function ServiceDetailBody({ s }: { s: Service }) {
           </ul>
         </div>
         <div className="rounded-xl bg-navy p-6 text-white">
-          <h2 className="text-lg font-bold !text-white">Interested in this service?</h2>
+          <h2 className="text-lg font-bold text-white!">Interested in this service?</h2>
           <p className="mt-2 text-sm text-white/80">Tell us about your project and we will respond to discuss your requirements.</p>
-          <Link href={inquiryHref(s.inquiryValue)} className="btn-gold mt-5 w-full">
+          <Link href={inquiryHref(s.inquiryValue)} className="btn-accent mt-5 w-full">
             {s.cta} <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

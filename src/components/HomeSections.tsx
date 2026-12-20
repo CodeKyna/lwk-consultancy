@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import { Icon } from "./Icon";
 import { SafeImage } from "./SafeImage";
-import { ArrowLink, DemoNotice, SectionHeading } from "./ui";
+import { ArrowLink, SectionHeading } from "./ui";
 import { services } from "@/data/services";
 import { featuredProjects } from "@/data/projects";
 import { approach, processOverview, stats, whyChooseUs, whyClients } from "@/data/site";
@@ -30,7 +30,6 @@ export function StatsBar() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-right text-xs text-ink/50">Service-area count is illustrative and editable.</p>
       </div>
     </section>
   );
@@ -41,13 +40,13 @@ export function ServicesIntro() {
     <section className="section" aria-labelledby="services-intro-title">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow-center !mb-5">What We Do</p>
+          <p className="eyebrow-center mb-5!">What We Do</p>
           <h2 id="services-intro-title" className="h2 text-balance leading-snug">
-            Comprehensive Engineering &amp; Building Consultancy
+            Comprehensive Civil Engineering &amp; Building Consultancy
           </h2>
           <p className="lead mx-auto mt-6 max-w-2xl leading-8">
             From initial project planning to construction supervision and cost estimation, we offer practical
-            engineering consultancy solutions to support successful construction projects.
+            civil engineering consultancy solutions to support successful construction projects.
           </p>
         </div>
 
@@ -62,7 +61,7 @@ export function ServicesIntro() {
                   sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-lg bg-navy text-white ring-2 ring-gold">
+                <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-lg bg-navy text-white ring-2 ring-accent">
                   <Icon name={s.icon} className="h-5 w-5" />
                 </span>
               </div>
@@ -100,7 +99,7 @@ export function FeaturedProjects() {
     <section className="section bg-mist" aria-labelledby="featured-title">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow-center !mb-5">Featured Projects</p>
+          <p className="eyebrow-center mb-5!">Featured Projects</p>
           <h2 id="featured-title" className="h2 text-balance leading-snug">
             Professional Portfolio Highlights
           </h2>
@@ -108,13 +107,6 @@ export function FeaturedProjects() {
             A selection of our construction and engineering projects.
           </p>
         </div>
-        {featuredProjects.some((p) => p.sample !== false) && (
-          <DemoNotice className="mx-auto mt-8 max-w-3xl">
-            <strong>Demonstration portfolio:</strong> entries marked &quot;Site Photograph&quot; use a real photograph;
-            any entry marked &quot;Sample Project&quot; is fictional demonstration content, not verified client work.
-          </DemoNotice>
-        )}
-
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((p) => (
             <ProjectCard key={p.slug} p={p} />
@@ -143,7 +135,7 @@ export function ProjectCard({ p, showCategory = true }: { p: (typeof featuredPro
           style={{ objectPosition: p.focus }}
           className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <span className="absolute inset-0 bg-linear-to-t from-navy/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <span className="absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-navy">
           {p.sample === false ? "Site Photograph" : "Sample Project"}
         </span>
@@ -199,7 +191,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
           )}
           <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand text-white ring-4 ring-white">
             <Icon name={s.icon} className="h-6 w-6" />
-            <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-gold text-xs font-extrabold text-navy">
+            <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-xs font-extrabold text-navy">
               {i + 1}
             </span>
           </span>
@@ -248,7 +240,7 @@ export function WhyClientsSection() {
               <span aria-hidden className="absolute right-4 top-1 font-display text-6xl font-extrabold text-sky">
                 {w.n}
               </span>
-              <span className="relative grid h-12 w-12 place-items-center rounded-lg bg-navy text-gold">
+              <span className="relative grid h-12 w-12 place-items-center rounded-lg bg-navy text-accent">
                 <Icon name={w.icon} className="h-6 w-6" />
               </span>
               <h3 className="relative mt-5 text-lg font-bold">{w.title}</h3>
@@ -265,16 +257,16 @@ export function CtaBanner() {
   return (
     <section className="relative isolate overflow-hidden bg-navy py-20 text-center text-white" aria-label="Call to action">
       <SafeImage src={images.ctaBackground} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 to-navy/95" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-navy/80 to-navy/95" />
       <div className="container-x">
-        <h2 className="mx-auto max-w-3xl text-3xl font-extrabold !text-white sm:text-4xl">
-          Planning Your Next Construction Project?
+        <h2 className="mx-auto max-w-3xl text-3xl font-extrabold text-white! sm:text-4xl">
+          Planning Your Next Civil Engineering Project?
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85">
-          Get professional engineering guidance and reliable consultancy support for your construction requirements.
+          Get professional engineering guidance and reliable civil engineering consultancy support for your project requirements.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/inquiry" className="btn-gold">
+          <Link href="/inquiry" className="btn-accent">
             Request a Consultation
           </Link>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn bg-wa text-navy hover:bg-white">

@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { images } from "@/data/images";
-import { SafeImage } from "./SafeImage";
-import { DemoNotice } from "./ui";
+import { BlueprintDrawing } from "./BlueprintDrawing";
 import { inquiryHref } from "./ServiceRows";
 
 const drawing = [
@@ -47,7 +45,7 @@ export function DesignSection() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="eyebrow">Design &amp; Consultation</p>
-            <h2 id="design-title" className="h2">Professional Design &amp; Engineering Consultation</h2>
+            <h2 id="design-title" className="h2">Professional Design &amp; Civil Engineering Consultation</h2>
             <p className="lead">
               Transform your construction ideas into practical plans with professional design coordination, technical
               drawings, and engineering consultation.
@@ -62,13 +60,8 @@ export function DesignSection() {
             </div>
           </div>
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
-              <SafeImage src={images.designHero} alt="Technical drawings being prepared at a desk" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" priority />
-            </div>
-            <div className="absolute -bottom-6 -left-4 hidden w-44 overflow-hidden rounded-xl border-4 border-white shadow-xl sm:block">
-              <div className="relative aspect-square">
-                <SafeImage src={images.designSecondary} alt="Engineer reviewing building plans" fill sizes="176px" className="object-cover" />
-              </div>
+            <div className="relative overflow-hidden rounded-2xl shadow-xl">
+              <BlueprintDrawing />
             </div>
           </div>
         </div>
@@ -78,10 +71,6 @@ export function DesignSection() {
           <List title="Consultation Services" items={consult} />
         </div>
 
-        <DemoNotice className="mt-8 max-w-3xl">
-          Design coordination and drawing support are offered as consultancy services. Architectural registration or
-          statutory design approval capabilities are not claimed.
-        </DemoNotice>
       </div>
     </section>
   );

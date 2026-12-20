@@ -42,7 +42,7 @@ export const img = Object.fromEntries(
   stock.map((name) => [name, () => `/images/stock/${name}.webp`]),
 ) as Record<StockName, (w?: number) => string>;
 
-/** Home-page hero slider: client-supplied photos (1672×941 WebP) with the caption shown under each. */
+/** Home-page hero slider: photos (1672×941 WebP for client photos) with the caption shown under each. */
 export const heroSlides = [
   {
     src: "/images/hero/hero-1-metal-fabrication.webp",
@@ -50,19 +50,19 @@ export const heroSlides = [
     caption: "Metal Fabrication, Architectural and Building Improvement Works",
   },
   {
-    src: "/images/hero/hero-2-civil-site-supervision.webp",
-    alt: "Road and bridge construction site with a surveying instrument, excavator, crane and construction drawings",
-    caption: "Civil Engineering, Site Supervision and Construction Management",
+    src: "/images/stock/houseDusk.webp", // placeholder stock photo – replace with a client project photo (1672×941)
+    alt: "Modern two-storey family home with warm interior lighting at dusk",
+    caption: "Residential Building Consultancy and Site Supervision",
   },
   {
-    src: "/images/hero/hero-3-structural-rc.webp",
-    alt: "Multi-storey reinforced concrete building frame under construction with tower cranes",
-    caption: "Structural Engineering and Reinforced Concrete Construction",
+    src: "/images/stock/renovation.webp", // placeholder stock photo
+    alt: "Home renovation in progress with an opened-up wall and temporary timber supports",
+    caption: "Renovation and Building Improvement Works",
   },
   {
-    src: "/images/hero/hero-4-water-supply.webp",
-    alt: "Water pumping station with large blue valves, pipelines and an elevated water tank",
-    caption: "Water Supply Engineering and Pipeline Infrastructure",
+    src: "/images/stock/drawingDesk.webp", // placeholder stock photo
+    alt: "Engineer drawing building plans by hand on a desk",
+    caption: "Plan Drawings, Estimates and BOQs for Homes and Small Buildings",
   },
   {
     src: "/images/hero/hero-5-concrete-qc.webp",
@@ -72,7 +72,10 @@ export const heroSlides = [
 ] as const;
 
 export const images = {
-  logo: "/images/logo.png", // brand logo (405×165, white background)
+  logo: "/images/logo-consultancy.png", // brand logo (845×291, transparent background)
+  logoNavy: "/images/logo-consultancy-navy.png", // logo with the blue parts removed (animated logo base)
+  logoBlue: "/images/logo-consultancy-blue.png", // only the blue parts, used as a mask for the animated shimmer
+  logoLight: "/images/logo-consultancy-light.png", // reversed (white) logo for dark areas (436×153, transparent)
   reinforcedConcrete: "/images/projects/reinforced-concrete-site.webp", // real site photograph (reinforcement + formwork)
   scaffoldingConcrete: "/images/projects/scaffolding-reinforced-concrete.webp", // real site photograph (scaffolding + reinforcement cage)
   siteEquipment: "/images/projects/building-construction-site-equipment.webp", // real site photograph, PORTRAIT (scaffolding, ladder, concrete mixer)
@@ -86,10 +89,8 @@ export const images = {
   rooftopTerrace: "/images/projects/rooftop-terrace-balcony.webp", // real site photograph, PORTRAIT 3:4 (rooftop terrace, safety fencing, balcony railings)
   slumpTest: "/images/projects/concrete-slump-test.webp", // real site photograph, PORTRAIT 3:4 (concrete slump cone)
   concreteTemperature: "/images/projects/fresh-concrete-temperature.webp", // real site photograph, PORTRAIT 3:4 (digital probe thermometer in fresh concrete)
-  engineerPortrait: "/images/engineer-kularathne.webp", // real portrait of the engineer (959×1199, 4:5)
+  engineerPortrait: "/images/eng-kularathne.png", // real portrait of the engineer (1121×1403, 4:5)
   ctaBackground: img.scaffoldCranes(),
   about: img.blueprint(),
-  designHero: img.drawingDesk(),
-  designSecondary: img.blueprint(),
   mapPlaceholder: "/placeholders/blueprint.svg",
 };

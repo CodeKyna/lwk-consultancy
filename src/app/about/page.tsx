@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "About Us" };
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="About Us" title="Nearly Four Decades of Construction Experience">
+      <PageHeader eyebrow="About Us" title="Nearly Four Decades of Civil Engineering Experience">
         Meet the Civil Engineer behind the consultancy and the principles that guide our work.
       </PageHeader>
       <About />

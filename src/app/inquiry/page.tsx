@@ -10,8 +10,8 @@ export default function InquiryPage() {
   return (
     <>
       <PageHeader eyebrow="Make an Inquiry" title="Tell Us About Your Project">
-        Have a construction project in mind? Share your requirements with us, and let&apos;s discuss how our engineering
-        consultancy services can support your plans.
+        Have a civil engineering or construction project in mind? Share your requirements with us, and let&apos;s discuss how
+        our civil engineering consultancy services can support your plans.
       </PageHeader>
 
       <section id="inquiry-form" className="section" aria-label="Inquiry form">

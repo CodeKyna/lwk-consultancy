@@ -1,6 +1,6 @@
-# LWK Constructions – Demo Website: Full Project Details
+# LWK Consultancy – Demo Website: Full Project Details
 
-A complete, content-rich demonstration website for a Sri Lankan **Engineering & Building Consultancy** led by an experienced Civil Engineer (approx. 40 years of construction-industry experience, BSc (Hons) Civil Engineering). It was built to be shown to a prospective client, so every section is fully populated with **clearly labelled mock data** that can be swapped for real information before launch.
+A complete, content-rich demonstration website for a Sri Lankan **Civil Engineering & Building Consultancy** led by an experienced Civil Engineer (approx. 40 years of construction-industry experience, BSc Civil Engineering). It was built to be shown to a prospective client, so every section is fully populated with **clearly labelled mock data** that can be swapped for real information before launch.
 
 ---
 
@@ -8,20 +8,20 @@ A complete, content-rich demonstration website for a Sri Lankan **Engineering & 
 
 | Item | Value |
 |---|---|
-| Business name (demo) | **LWK Constructions** (logo image: building mark + "LWK / CONSTRUCTIONS") |
+| Business name (demo) | **LWK Consultancy** (logo image: building mark + "LWK / CONSULTANCY") |
 | Tagline | Engineering & Building Consultancy |
 | Footer tagline | Four Decades of Experience. A Foundation of Engineering Excellence. |
 | Engineer (supplied) | L.W Kularathne (no "Eng." prefix, so no chartered/registered status is implied) |
-| Qualification (supplied) | BSc (Hons) in Civil Engineering (University of Peradeniya) |
+| Qualification (supplied) | BSc in Civil Engineering (University of Peradeniya) |
 | Experience (supplied) | Approximately 40 years |
 | Phone / WhatsApp (demo) | +94 77 123 4567 (`tel:+94771234567`, `wa.me/94771234567`) |
-| Email (demo) | info@lwkconstructions.lk |
+| Email (demo) | info@lwkconsultancy.lk |
 | Location (demo) | Kandy, Sri Lanka |
 | Hours (demo) | Monday – Saturday, 8:00 AM – 5:00 PM |
-| Copyright | © 2026 LWK Constructions. All Rights Reserved. |
+| Copyright | © 2026 LWK Consultancy. All Rights Reserved. |
 | Hero images | Client-supplied: 5 photos (`public/images/hero/hero-1…5-*.webp`, 1672x941, ~150-250 KB each) shown as a slider; listed with captions in `heroSlides` in `src/data/images.ts` |
 
-> Only the **40 years of experience** and the **BSc (Hons) Civil Engineering** qualification come from real supplied information. Everything else (names, contacts, projects, testimonials, location) is fictional demonstration content.
+> Only the **40 years of experience** and the **BSc Civil Engineering** qualification come from real supplied information. Everything else (names, contacts, projects, testimonials, location) is fictional demonstration content.
 
 ---
 
@@ -81,13 +81,13 @@ Global elements on every page: skip-to-content link, sticky navbar, dark-navy 4-
 ### 5.1 Home (`/`)
 1. **Hero** – full-width **photo slider** (5 client photos, crossfade + slow zoom, autoplay every 6 s) with a navy gradient overlay. Bottom-right (bottom on mobile), an animated slide-up caption, a segmented gold progress bar (click to jump), prev / pause-play / next buttons. Pauses on hover, keyboard focus and the pause button; swipe on touch; no autoplay with reduced motion. Component: `src/components/HeroSlider.tsx` (client) wraps the text in `Hero.tsx`.
    - Captions: Metal Fabrication, Architectural and Building Improvement Works / Civil Engineering, Site Supervision and Construction Management / Structural Engineering and Reinforced Concrete Construction / Water Supply Engineering and Pipeline Infrastructure / Concrete Technology and Construction Quality Control
-   - Badge: "Qualified Civil Engineer | BSc (Hons) Civil Engineering"
+   - Badge: "Qualified Civil Engineer | BSc Civil Engineering"
    - Heading: "Engineering Excellence. **Building Confidence.**"
    - Sub-heading: "Professional Engineering & Building Consultancy Services in Sri Lanka."
    - Description about ~40 years of experience.
    - CTAs: "Explore Our Services" (gold) and "Make an Inquiry" (outline).
    - (The floating "40+ Years" card was removed; the caption/controls block sits bottom-right on tablet/desktop and at the bottom on mobile. The 40+ Years figure remains in the stats strip.)
-2. **Stats strip** – white four-card strip, separated from the hero by a gap: *40+ Years*, *BSc (Hons)*, *5+ Service Areas* (illustrative, editable – note shown), *Sri Lanka*.
+2. **Stats strip** – white four-card strip, separated from the hero by a gap: *40+ Years*, *BSc*, *5+ Service Areas* (illustrative, editable – note shown), *Sri Lanka*.
 3. **What We Do** (centered heading) – "Comprehensive Engineering & Building Consultancy"; four service cards (image, title, description, three highlights, "Learn More"); centered "View All Services" button.
 4. **Featured Projects** (centered heading) – six demo projects, demonstration notice, centered "Explore Full Portfolio" button.
 5. **Why Choose Us** – "Experience You Can Trust. Engineering You Can Rely On." with six icon cards.
@@ -191,7 +191,7 @@ d:\Engineering Consultancy
 │   └─ Golden-Hour City Construction Skyline.png
 ├─ public/
 │   ├─ images/hero/*.webp         # 5 hero slider photos (1672x941, ~150-250 KB each); images/hero.webp is the old, unused single hero
-│   ├─ images/logo.png            # brand logo (405×165)
+│   ├─ images/logo-consultancy.png (+ -light)  # brand logo, transparent (845×291)
 │   ├─ images/stock/*.webp        # 22 local, compressed stock photos
 │   └─ placeholders/              # blueprint.svg (image fallback), engineer.svg (old portrait placeholder, now unused)
 ├─ next.config.ts                 # image cache settings + Tailwind/Turbopack loader
@@ -232,7 +232,7 @@ All mock content is centralised in `src/data/` (each file begins with a "DEMO CO
 | To change… | Edit |
 |---|---|
 | Business name, tagline, copyright year | `site.ts` → `site.name`, `shortName`, `tagline`, `year` |
-| Logo | replace `public/images/logo.png` (path in `images.logo`); the footer shows it on a white plate because the logo has a white background; tab icon is `src/app/icon.png` |
+| Logo | replace `public/images/logo-consultancy.png` and `logo-consultancy-light.png` (paths in `images.logo` / `images.logoLight`); tab icon is `src/app/icon.png` |
 | Engineer name/profile | `site.ts` → `site.engineer` |
 | Phone, WhatsApp number, email, city, hours | `site.ts` → `site.contact` (WhatsApp uses digits only, e.g. `94771234567`) |
 | WhatsApp pre-filled message | `site.ts` → `site.whatsappMessage` |
@@ -261,7 +261,7 @@ Also remove the yellow "demonstration" notices (`DemoNotice` usages) and the "De
 
 ## 10. Accuracy & Content Rules Followed
 
-- Only the 40-year experience and BSc (Hons) Civil Engineering qualification are asserted.
+- Only the 40-year experience and BSc Civil Engineering qualification are asserted.
 - No invented memberships, registrations, awards, certifications, or extra qualifications.
 - No fabricated real client names, budgets, completion dates, dimensions or measurable achievements.
 - Portfolio, testimonials, contact details, map, and engineer name are explicitly labelled as demonstration content.
@@ -316,3 +316,5 @@ Also remove the yellow "demonstration" notices (`DemoNotice` usages) and the "De
 30. **Hero slide counter (`01 — 05`) removed** from the caption block; caption, progress bar and prev / pause / next buttons unchanged.
 31. **Hero caption block shifted right:** on tablet/desktop the caption, progress bar and prev / pause / next buttons are now right-aligned, ending flush with the page container's right edge (same edge as the header button); mobile stays left-aligned.
 32. **Hero caption block refined:** on tablet/desktop the block now hugs the right content edge (width = the progress-bar + buttons row) and the caption is centered above that row; mobile stays left-aligned.
+
+- **Rebrand:** business renamed to **LWK Consultancy** (civil engineering focus) from the new logo concept; logo, favicon, navy/blue palette (#0B2D5B / #0A6CFF / #60B4FF) and Montserrat/Poppins fonts adopted; "BSc (Hons)" shortened to "BSc".

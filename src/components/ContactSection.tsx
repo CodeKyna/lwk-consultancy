@@ -2,7 +2,6 @@ import { Clock, Mail, MapPin, Phone, User } from "lucide-react";
 import { site, whatsappUrl } from "@/data/site";
 import { WhatsAppIcon } from "./BrandIcons";
 import { ContactForm } from "./Forms";
-import { DemoNotice } from "./ui";
 
 export function ContactSection() {
   const c = site.contact;
@@ -19,10 +18,6 @@ export function ContactSection() {
               We welcome inquiries from homeowners, property developers, contractors, and organizations seeking
               professional engineering and building consultancy services.
             </p>
-
-            <DemoNotice className="mt-6">
-              These are fictional demonstration contact details, to be replaced with the client&apos;s actual information.
-            </DemoNotice>
 
             <ul className="mt-8 space-y-5">
               <li className={row}>
@@ -90,15 +85,11 @@ export function ContactSection() {
 
         <div className="mt-16">
           <h3 className="text-xl font-bold">Our Location</h3>
-          <DemoNotice className="my-4 max-w-3xl">
-            Map shows Kandy, Sri Lanka as a <strong>placeholder location</strong> until the actual business location is
-            confirmed.
-          </DemoNotice>
           <div className="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
             <iframe
-              title="Placeholder map of Kandy, Sri Lanka"
+              title="Map showing our location in Kandy, Sri Lanka"
               src={site.mapEmbed}
-              className="h-[380px] w-full"
+              className="h-95 w-full"
               loading="lazy"
               referrerPolicy="no-referrer"
             />
